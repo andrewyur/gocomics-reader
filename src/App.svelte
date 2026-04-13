@@ -11,7 +11,7 @@
   let loaded = $state(false)
   
   let comicAspectRatio = $state(3)
-  let comicHeight = $state(0)
+  let comicHeight = $state(300)
 
   function handleImageLoad() {
     loaded = true
@@ -93,9 +93,8 @@
   <div class="max-w-screen overflow-x-auto overflow-y-hidden p-2 max-h-[33vh] sm:max-h-[80vh]" style:height={comicHeight + "px"}>
     <!-- svelte-ignore a11y_missing_attribute -->
     <img class="h-full max-w-none" onload={handleImageLoad} src={comicUrl} hidden={!loaded} style:aspect-ratio|important={comicAspectRatio}/>
-    <div class="h-full skeleton" hidden={loaded} style:aspect-ratio|important={comicAspectRatio}></div>
+    <div class="h-full skeleton max-w-none" hidden={loaded} style:aspect-ratio|important={comicAspectRatio}></div>
   </div>
-  {#if comicUrl}
   <div class="flex flex-row gap-5">
     <!-- svelte-ignore a11y_consider_explicit_label -->
     <a hidden={!prevDate} href={dateToUrl(prevDate)} class="btn btn-ghost btn-square">
@@ -137,5 +136,4 @@
     </a>
     <!-- this fixes formatting -->
   </div>
-  {/if}
 </div>
